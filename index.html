@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Her Majesty's Quiz — Public Sector Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black:     #02030a;
+    --deep:      #060814;
+    --dark:      #0a0d1c;
+    --navy:      #060d28;
+    --indigo:    #121a55;
+    --royal:     #1e3fa8;
+    --violet:    #3d2d8a;
+    --lavender:  #7a5cbf;
+    --silver:    #c4b9e8;
+    --gold:      #d4a820;
+    --golden:    #f0cc50;
+    --amber:     #ffaa00;
+    --cyan:      #40c8ff;
+    --teal:      #00e5c8;
+    --cream:     #eee8ff;
+    --parchment: #f8f4ff;
+    --nebula1:   rgba(64,50,180,0.25);
+    --nebula2:   rgba(0,180,200,0.15);
+    --nebula3:   rgba(180,50,120,0.12);
+    --glow-v:    0 0 32px rgba(61,45,138,0.6), 0 0 80px rgba(30,63,168,0.2);
+    --glow-gold: 0 0 20px rgba(240,204,80,0.5);
+    --glow-cyan: 0 0 20px rgba(64,200,255,0.3);
+    --border-v:  1px solid rgba(61,45,138,0.35);
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='3' fill='%2340c8ff' opacity='0.9'/%3E%3Ccircle cx='10' cy='10' r='6' fill='none' stroke='%2340c8ff' stroke-width='0.8' opacity='0.4'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* ── GALAXY BACKGROUND ── */
+  #galaxy-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: nebulaDrift ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .nebula-1 {
+    width: 700px; height: 500px;
+    top: -100px; left: -150px;
+    background: radial-gradient(ellipse, rgba(64,50,200,0.35) 0%, rgba(30,63,168,0.15) 50%, transparent 75%);
+    animation-duration: 18s;
+  }
+  .nebula-2 {
+    width: 600px; height: 600px;
+    bottom: -150px; right: -100px;
+    background: radial-gradient(ellipse, rgba(0,180,220,0.2) 0%, rgba(0,100,180,0.1) 50%, transparent 75%);
+    animation-duration: 22s; animation-delay: -8s;
+  }
+  .nebula-3 {
+    width: 500px; height: 400px;
+    top: 40%; left: 40%;
+    background: radial-gradient(ellipse, rgba(180,50,140,0.15) 0%, rgba(120,30,100,0.08) 50%, transparent 75%);
+    animation-duration: 28s; animation-delay: -14s;
+  }
+  .nebula-4 {
+    width: 450px; height: 350px;
+    top: 20%; right: 10%;
+    background: radial-gradient(ellipse, rgba(0,220,180,0.1) 0%, rgba(0,140,120,0.06) 50%, transparent 75%);
+    animation-duration: 20s; animation-delay: -5s;
+  }
+  @keyframes nebulaDrift {
+    from { transform: translate(0,0) scale(1); opacity: 0.8; }
+    to   { transform: translate(30px,20px) scale(1.08); opacity: 1; }
+  }
+
+  /* Milky Way band */
+  .milky-way {
+    position: absolute;
+    width: 200%;
+    height: 300px;
+    top: 30%;
+    left: -50%;
+    background: linear-gradient(180deg, transparent 0%, rgba(100,80,200,0.04) 30%, rgba(150,120,255,0.07) 50%, rgba(100,80,200,0.04) 70%, transparent 100%);
+    transform: rotate(-15deg);
+    filter: blur(40px);
+  }
+
+  /* Shooting stars */
+  .shooting-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: shoot linear infinite;
+    opacity: 0;
+  }
+  .shooting-star::after {
+    content: '';
+    position: absolute;
+    top: 50%; right: 0;
+    transform: translateY(-50%);
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6));
+  }
+  @keyframes shoot {
+    0%   { opacity: 0; transform: translate(0,0); }
+    5%   { opacity: 1; }
+    70%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translate(-400px, 200px); }
+  }
+
+  /* Stars canvas */
+  .stars-layer { position: absolute; inset: 0; }
+  .star {
+    position: absolute; background: #fff; border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  .star.blue  { background: #a0d0ff; }
+  .star.gold  { background: #ffe080; }
+  .star.red   { background: #ffb0a0; }
+  @keyframes twinkle {
+    0%,100%{opacity:0.1;transform:scale(1);}
+    50%{opacity:0.9;transform:scale(1.5);}
+  }
+
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--black);}
+  ::-webkit-scrollbar-thumb{background:var(--indigo);border-radius:3px;}
+
+  .ornament{text-align:center;margin:12px 0;opacity:0.6;}
+  .ornament svg{width:300px;height:22px;}
+
+  #app{position:relative;z-index:10;max-width:860px;margin:0 auto;padding:20px 16px 60px;}
+
+  /* ── HEADER ── */
+  header{text-align:center;padding:50px 20px 36px;position:relative;}
+  .planet-icon {
+    font-size:3rem;line-height:1;
+    animation:orbit 6s ease-in-out infinite;
+    display:block;margin-bottom:10px;
+    filter:drop-shadow(0 0 24px rgba(64,200,255,0.8)) drop-shadow(0 0 48px rgba(64,200,255,0.3));
+  }
+  @keyframes orbit{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  .dedication{
+    font-family:'Cinzel',serif;font-size:0.74rem;
+    letter-spacing:0.32em;color:var(--cyan);
+    text-transform:uppercase;margin-bottom:16px;opacity:0.85;
+  }
+  h1{
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.4rem,4.5vw,2.7rem);
+    font-weight:900;
+    background:linear-gradient(135deg, var(--cyan) 0%, var(--cream) 35%, var(--golden) 65%, var(--amber) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    line-height:1.25;margin-bottom:10px;letter-spacing:0.04em;
+    filter:drop-shadow(0 2px 16px rgba(64,200,255,0.25));
+  }
+  .subtitle{
+    font-family:'EB Garamond',serif;font-style:italic;
+    font-size:1.1rem;color:var(--lavender);opacity:0.9;letter-spacing:0.05em;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 32px;}
+  .stat-pill{
+    background:linear-gradient(135deg,rgba(12,18,60,0.9),rgba(6,8,20,0.95));
+    border:1px solid rgba(64,200,255,0.2);border-radius:50px;
+    padding:8px 22px;
+    font-family:'Cinzel',serif;font-size:0.77rem;letter-spacing:0.12em;color:var(--cyan);
+    display:flex;align-items:center;gap:8px;
+    box-shadow:0 0 20px rgba(64,200,255,0.1),var(--glow-v);
+  }
+  .stat-pill .val{color:var(--golden);font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;}
+
+  /* ── PROGRESS ── */
+  .progress-wrap{
+    background:rgba(255,255,255,0.03);border-radius:50px;height:6px;
+    margin-bottom:36px;overflow:hidden;border:1px solid rgba(64,200,255,0.1);
+  }
+  .progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,var(--navy),var(--royal),var(--cyan),var(--golden));
+    border-radius:50px;transition:width 0.6s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 12px rgba(64,200,255,0.6);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label{
+    font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.35em;
+    text-transform:uppercase;color:var(--cyan);text-align:center;
+    margin-bottom:24px;opacity:0.7;
+  }
+
+  /* ── CARD ── */
+  .q-card{
+    background:linear-gradient(145deg,rgba(8,12,30,0.97),rgba(4,6,18,0.98));
+    border:1px solid rgba(64,200,255,0.15);border-radius:20px;
+    padding:36px 40px;margin-bottom:20px;position:relative;overflow:hidden;
+    box-shadow:0 8px 48px rgba(0,0,0,0.7),inset 0 1px 0 rgba(64,200,255,0.07);
+    animation:cardIn 0.5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .q-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--royal),var(--cyan),var(--golden),var(--cyan),var(--royal),transparent);
+    opacity:0.6;
+  }
+  .q-card::after{
+    content:attr(data-q);position:absolute;right:20px;top:16px;
+    font-family:'Cinzel Decorative',serif;font-size:0.68rem;
+    color:rgba(64,200,255,0.2);letter-spacing:0.1em;
+  }
+  /* Galaxy shimmer inside card */
+  .q-card .card-glow {
+    position:absolute;pointer-events:none;
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle, rgba(64,200,255,0.04) 0%, transparent 70%);
+    top:-100px;right:-80px;
+  }
+  .q-num{font-family:'Cinzel',serif;font-size:0.64rem;letter-spacing:0.3em;color:var(--cyan);text-transform:uppercase;margin-bottom:13px;opacity:0.65;}
+  .q-text{font-size:1.12rem;line-height:1.72;color:var(--parchment);margin-bottom:22px;font-weight:500;}
+
+  /* ── OPTIONS ── */
+  .options{display:grid;gap:10px;}
+  .option{
+    display:flex;align-items:flex-start;gap:14px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(64,200,255,0.1);border-radius:12px;
+    padding:14px 18px;cursor:pointer;transition:all 0.25s ease;
+    font-size:1rem;color:var(--cream);line-height:1.5;
+    position:relative;overflow:hidden;
+  }
+  .option::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(64,200,255,0.07),transparent);
+    opacity:0;transition:opacity 0.25s;border-radius:12px;
+  }
+  .option:hover{border-color:rgba(64,200,255,0.45);transform:translateX(4px);}
+  .option:hover::before{opacity:1;}
+  .option:hover .opt-letter{background:rgba(30,63,168,0.6);color:var(--cyan);border-color:var(--cyan);}
+  .opt-letter{
+    min-width:28px;height:28px;border-radius:50%;
+    background:rgba(61,45,138,0.1);border:1px solid rgba(64,200,255,0.2);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;color:var(--lavender);
+    flex-shrink:0;margin-top:2px;transition:all 0.25s;
+  }
+  .option.correct{background:rgba(0,60,40,0.3);border-color:rgba(0,220,140,0.45);}
+  .option.correct .opt-letter{background:#053d28;color:#40ffb0;border-color:#0a6b44;}
+  .option.wrong{background:rgba(120,0,80,0.25);border-color:rgba(255,60,160,0.4);}
+  .option.wrong .opt-letter{background:#4a0038;color:#ff70c8;border-color:#8a1060;}
+  .option.selected{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(64,200,255,0.3),inset 0 0 12px rgba(64,200,255,0.05);}
+  .option.disabled{cursor:default;pointer-events:none;}
+
+  /* ── FEEDBACK ── */
+  .feedback{margin-top:16px;padding:14px 18px;border-radius:10px;font-style:italic;font-size:0.95rem;line-height:1.6;animation:fadeIn 0.4s ease;display:none;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .feedback.show{display:block;}
+  .feedback.correct-fb{background:rgba(0,60,40,0.22);border:1px solid rgba(0,220,140,0.22);color:#70ffcc;}
+  .feedback.wrong-fb{background:rgba(120,0,80,0.18);border:1px solid rgba(255,60,160,0.2);color:#ffaadd;}
+
+  /* ── BUTTONS ── */
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  .btn{
+    font-family:'Cinzel',serif;font-size:0.77rem;letter-spacing:0.2em;
+    text-transform:uppercase;padding:13px 32px;border-radius:50px;border:none;
+    cursor:pointer;transition:all 0.3s ease;position:relative;overflow:hidden;
+  }
+  .btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.06);opacity:0;transition:opacity 0.2s;}
+  .btn:hover::after{opacity:1;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--navy),var(--indigo),rgba(64,200,255,0.15));
+    color:var(--cyan);
+    box-shadow:0 4px 20px rgba(64,200,255,0.2),var(--glow-v);
+    border:1px solid rgba(64,200,255,0.3);
+  }
+  .btn-primary:hover{box-shadow:0 6px 30px rgba(64,200,255,0.35),var(--glow-v);transform:translateY(-2px);color:var(--golden);}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(240,234,248,0.15);}
+  .btn-ghost:hover{border-color:rgba(64,200,255,0.4);color:var(--lavender);}
+
+  /* ── SCREENS ── */
+  .screen{animation:screenIn 0.6s ease both;}
+  @keyframes screenIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hidden{display:none!important;}
+
+  /* ── LANDING ── */
+  #landing{text-align:center;padding-top:20px;}
+  .lore-block{
+    background:linear-gradient(135deg,rgba(12,18,60,0.6),rgba(6,8,20,0.8));
+    border:1px solid rgba(64,200,255,0.15);border-radius:16px;
+    padding:28px 32px;font-style:italic;color:var(--cream);font-size:1.05rem;line-height:1.85;
+    position:relative;box-shadow:0 0 40px rgba(64,200,255,0.07),var(--glow-v);
+    margin-bottom:32px;max-width:560px;margin-inline:auto;
+  }
+  .lore-block::before{content:'✦';position:absolute;top:-14px;left:22px;font-size:1.8rem;color:var(--cyan);opacity:0.6;}
+  .section-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 32px;}
+  .s-pill{
+    background:rgba(12,18,60,0.5);border:1px solid rgba(64,200,255,0.15);
+    border-radius:50px;padding:5px 14px;
+    font-family:'Cinzel',serif;font-size:0.61rem;letter-spacing:0.12em;color:var(--golden);text-transform:uppercase;
+  }
+
+  /* ── NAV ROW ── */
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;}
+  .q-counter{font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.25em;color:var(--golden);opacity:0.75;}
+  .timer-badge{
+    background:rgba(6,13,40,0.85);border:1px solid rgba(64,200,255,0.25);border-radius:50px;
+    padding:6px 18px;font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--cyan);transition:color 0.3s;
+  }
+  .timer-badge.urgent{color:#ff80d0;border-color:rgba(255,60,160,0.5);animation:pulse 0.8s ease infinite alternate;}
+  @keyframes pulse{from{opacity:1}to{opacity:0.5}}
+
+  /* ── RESULTS ── */
+  #results{text-align:center;padding:20px 0;}
+  .score-ring{
+    width:180px;height:180px;border-radius:50%;
+    background:conic-gradient(var(--royal) var(--pct), rgba(255,255,255,0.04) 0);
+    margin:32px auto;display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:0 0 40px rgba(64,200,255,0.2),0 0 80px rgba(30,63,168,0.15),0 0 0 4px rgba(64,200,255,0.1);
+    animation:ringIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes ringIn{from{transform:scale(0.6) rotate(-90deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+  .score-ring::before{content:'';position:absolute;inset:14px;border-radius:50%;background:var(--deep);}
+  .score-inner{position:relative;z-index:2;text-align:center;}
+  .score-big{
+    font-family:'Cinzel Decorative',serif;font-size:2.4rem;font-weight:900;
+    background:linear-gradient(135deg,var(--cyan),var(--golden));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;
+  }
+  .score-label{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.25em;color:var(--cyan);text-transform:uppercase;margin-top:4px;opacity:0.7;}
+  .verdict-title{
+    font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,4vw,2rem);
+    background:linear-gradient(135deg,var(--cyan),var(--golden));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;
+  }
+  .verdict-msg{font-style:italic;font-size:1.05rem;color:var(--cream);opacity:0.8;max-width:500px;margin:0 auto 32px;line-height:1.75;}
+  .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:28px 0;text-align:center;}
+  .r-tile{background:rgba(8,12,30,0.92);border:1px solid rgba(64,200,255,0.15);border-radius:14px;padding:18px 12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);}
+  .r-tile .rv{font-family:'Cinzel Decorative',serif;font-size:1.6rem;font-weight:700;color:var(--cyan);line-height:1;margin-bottom:6px;}
+  .r-tile .rl{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--lavender);text-transform:uppercase;opacity:0.8;}
+
+  /* ── REVIEW ── */
+  .review-card{
+    background:linear-gradient(145deg,rgba(8,12,30,0.97),rgba(4,6,18,0.97));
+    border-radius:18px;padding:28px 34px;margin-bottom:16px;
+    border:1px solid rgba(64,200,255,0.12);position:relative;overflow:hidden;
+    animation:cardIn 0.4s ease both;
+  }
+  .review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .review-card.r-correct::before{background:linear-gradient(90deg,transparent,#00c870,transparent);}
+  .review-card.r-wrong::before{background:linear-gradient(90deg,transparent,var(--royal),transparent);}
+  .review-tag{
+    font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+    padding:3px 12px;border-radius:50px;display:inline-block;margin-bottom:12px;
+  }
+  .r-correct .review-tag{background:rgba(0,60,40,0.3);color:#40ffb0;border:1px solid rgba(0,200,120,0.25);}
+  .r-wrong   .review-tag{background:rgba(120,0,80,0.3);color:#ff80d0;border:1px solid rgba(255,60,160,0.25);}
+  .review-q{font-size:1rem;color:var(--parchment);line-height:1.65;margin-bottom:12px;font-weight:500;}
+  .review-opts{display:flex;flex-direction:column;gap:6px;}
+  .rev-opt{padding:8px 14px;border-radius:8px;font-size:0.92rem;color:var(--cream);border:1px solid transparent;}
+  .rev-opt.ans-correct{background:rgba(0,60,40,0.22);border-color:rgba(0,200,120,0.3);color:#70ffcc;}
+  .rev-opt.ans-wrong{background:rgba(120,0,80,0.2);border-color:rgba(255,60,160,0.3);color:#ffaadd;}
+  .rev-opt.ans-normal{background:rgba(255,255,255,0.02);}
+
+  footer{text-align:center;padding:20px;font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.25em;color:rgba(64,200,255,0.25);text-transform:uppercase;}
+
+  @media(max-width:600px){
+    .q-card{padding:22px 18px;}
+    .review-card{padding:18px 16px;}
+    h1{font-size:1.35rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ GALAXY BACKGROUND ══ -->
+<div id="galaxy-bg">
+  <div class="milky-way"></div>
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+  <div class="nebula nebula-4"></div>
+  <div class="stars-layer" id="starsLayer"></div>
+  <div id="shootingStars"></div>
+</div>
+
+<div id="app">
+
+  <!-- ═══ LANDING ═══ -->
+  <div id="landing" class="screen">
+    <header>
+      <span class="planet-icon">🪐</span>
+      <div class="dedication">For Her Majesty — Mehul — Empress of the Stars & Knowledge</div>
+      <h1>Her Majesty's Cosmic Trial</h1>
+      <p class="subtitle">Chapter: The Public Sector — A Stellar Examination</p>
+      <div class="ornament">
+        <svg viewBox="0 0 300 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="11" x2="115" y2="11" stroke="url(#gl1)" stroke-width="1"/>
+          <circle cx="150" cy="11" r="7" fill="#1a2a80" opacity="0.8"/>
+          <circle cx="150" cy="11" r="3.5" fill="#40c8ff" opacity="0.9"/>
+          <circle cx="124" cy="11" r="2.5" fill="#3d2d8a" opacity="0.5"/>
+          <circle cx="176" cy="11" r="2.5" fill="#3d2d8a" opacity="0.5"/>
+          <line x1="185" y1="11" x2="300" y2="11" stroke="url(#gl2)" stroke-width="1"/>
+          <defs>
+            <linearGradient id="gl1" x1="0" y1="0" x2="115" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#40c8ff" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#40c8ff" stop-opacity="0.5"/>
+            </linearGradient>
+            <linearGradient id="gl2" x1="0" y1="0" x2="115" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#40c8ff" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#40c8ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <div style="max-width:580px;margin:0 auto;">
+      <div class="lore-block">
+        Across the cosmos, a signal reaches thee — valiant champion of knowledge.<br/>
+        Her Majesty <em>Mehul</em> watches from her celestial throne as the stars align.<br/>
+        The chapter of <em>Public Sector</em> awaits thy conquest.<br/>
+        Navigate the nebulae of wisdom, and claim thy place among the stars. 🌌
+      </div>
+
+      <div class="section-pills">
+        <span class="s-pill">✦ Meaning & Definition</span>
+        <span class="s-pill">✦ Objectives</span>
+        <span class="s-pill">✦ Development</span>
+        <span class="s-pill">✦ Performance</span>
+        <span class="s-pill">✦ Profitability</span>
+        <span class="s-pill">✦ MoU System</span>
+        <span class="s-pill">✦ Reforms</span>
+        <span class="s-pill">✦ New Policy 1991</span>
+        <span class="s-pill">✦ Disinvestment</span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">🚀 Questions <span class="val">100</span></div>
+        <div class="stat-pill">🌌 Sections <span class="val">9</span></div>
+        <div class="stat-pill">⏳ Timer <span class="val">30s each</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startQuiz()">🚀 &nbsp; Launch the Trial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="quiz" class="hidden screen">
+    <div class="nav-row">
+      <div class="q-counter" id="qCounter">Question 1 of 100</div>
+      <div class="timer-badge" id="timerBadge">⏳ 30s</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:1%"></div>
+    </div>
+    <div class="section-label" id="sectionLabel">Section — Meaning & Definition</div>
+    <div class="q-card" id="qCard" data-q="">
+      <div class="card-glow"></div>
+      <div class="q-num" id="qNum">Question I</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="skipQuestion()">Skip ➤</button>
+      <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➤</button>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="results" class="hidden screen">
+    <div class="ornament">
+      <svg viewBox="0 0 300 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="11" x2="115" y2="11" stroke="url(#gl1b)" stroke-width="1"/>
+        <circle cx="150" cy="11" r="7" fill="#1a2a80" opacity="0.8"/>
+        <circle cx="150" cy="11" r="3.5" fill="#40c8ff" opacity="0.9"/>
+        <line x1="185" y1="11" x2="300" y2="11" stroke="url(#gl2b)" stroke-width="1"/>
+        <defs>
+          <linearGradient id="gl1b" x1="0" y1="0" x2="115" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#40c8ff" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#40c8ff" stop-opacity="0.5"/>
+          </linearGradient>
+          <linearGradient id="gl2b" x1="0" y1="0" x2="115" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#40c8ff" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#40c8ff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h2 class="verdict-title" id="verdictTitle">Trial Complete</h2>
+    <p class="verdict-msg" id="verdictMsg"></p>
+    <div class="score-ring" id="scoreRing">
+      <div class="score-inner">
+        <div class="score-big" id="scoreBig">—</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div class="r-tile"><div class="rv" id="rCorrect">—</div><div class="rl">Correct</div></div>
+      <div class="r-tile"><div class="rv" id="rWrong">—</div><div class="rl">Wrong</div></div>
+      <div class="r-tile"><div class="rv" id="rSkipped">—</div><div class="rl">Skipped</div></div>
+      <div class="r-tile"><div class="rv" id="rPct">—</div><div class="rl">Accuracy</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showReview()">📜 Review Answers</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">🚀 Try Again</button>
+    </div>
+  </div>
+
+  <!-- ═══ REVIEW ═══ -->
+  <div id="review" class="hidden screen">
+    <header style="text-align:center;margin-bottom:36px;">
+      <span class="planet-icon" style="font-size:2rem">📜</span>
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:1.55rem;background:linear-gradient(135deg,var(--cyan),var(--golden));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">The Cosmic Scroll of Answers</h2>
+    </header>
+    <div id="reviewList"></div>
+    <div class="btn-row" style="margin-top:32px;">
+      <button class="btn btn-primary" onclick="showResults()">← Back to Results</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">🚀 Try Again</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>Made with devotion 🪐 For Her Majesty Mehul — A Cosmic Knight's Pledge &copy; 2025</footer>
+
+<script>
+const questions = [
+  // Section 1: Introduction & Meaning (1–10)
+  {s:"Introduction & Meaning",q:"Indian economy is a ________ economy.",o:["Capitalist","Socialist","Mixed","Traditional"],a:2},
+  {s:"Introduction & Meaning",q:"In a mixed economy, which sectors have significance?",o:["Only public sector","Only private sector","Both public and private sector","Neither public nor private"],a:2},
+  {s:"Introduction & Meaning",q:"Public enterprise refers to an enterprise that is owned, managed, and controlled by ________.",o:["Private individuals","Foreign companies","The government","Cooperative societies"],a:2},
+  {s:"Introduction & Meaning",q:"Who gave the definition: 'Public enterprises are industrial, commercial and economic activities carried on by central or state government'?",o:["Adam Smith","S.H. Khera","Jawaharlal Nehru","Amartya Sen"],a:1},
+  {s:"Introduction & Meaning",q:"According to Industrial Policy 1956, how many industries were reserved for the public sector?",o:["10","15","17","20"],a:2},
+  {s:"Introduction & Meaning",q:"As per the New Industrial Policy 1991, how many industries are now reserved for the public sector?",o:["5","3","2","1"],a:2},
+  {s:"Introduction & Meaning",q:"Which two industries are still reserved for the public sector in India?",o:["Steel and Coal","Railways and Atomic Energy","Defence and Telecommunications","Banking and Insurance"],a:1},
+  {s:"Introduction & Meaning",q:"Private sector was NOT allowed to set up industrial units in reserved areas under which Industrial Policy?",o:["1948","1956","1991","2000"],a:1},
+  {s:"Introduction & Meaning",q:"The Industrial Policy of 1991 ________ the number of industries reserved for public sector.",o:["Increased","Reduced","Kept unchanged","Doubled"],a:1},
+  {s:"Introduction & Meaning",q:"Public sector enterprises are owned by ________.",o:["Shareholders","Private promoters","Government","Foreign investors"],a:2},
+
+  // Section 2: Objectives (11–30)
+  {s:"Objectives of Public Sector",q:"Which objective refers to converting savings into productive investment?",o:["Welfare activities","Capital formation","Regional equality","Employment generation"],a:1},
+  {s:"Objectives of Public Sector",q:"Why does the government set up heavy industries in the public sector?",o:["To earn maximum profit","Because private sector lacks huge capital","To compete with private sector","To reduce employment"],a:1},
+  {s:"Objectives of Public Sector",q:"Public sector helps to avoid concentration of economic power in few hands. This objective is called ________.",o:["Economic equality","Capital formation","Self-reliance","Monopoly creation"],a:0},
+  {s:"Objectives of Public Sector",q:"Private sector units may misuse monopoly powers and charge higher prices. This is checked by ________.",o:["Private sector","Public sector","Foreign sector","Cooperative sector"],a:1},
+  {s:"Objectives of Public Sector",q:"Which objective makes it essential for the welfare state to participate in industrial activities?",o:["Defence industries","Welfare activities","Government income","Employment"],a:1},
+  {s:"Objectives of Public Sector",q:"Defence industries cannot be left to the uncertainties of private enterprises. This is why the government sets up ________.",o:["Steel plants","Defence public sector units","Banks","Railways"],a:1},
+  {s:"Objectives of Public Sector",q:"Which objective aims to reduce regional inequalities by setting up industries in backward regions?",o:["Self-reliance","Regional equality","Capital formation","Monopoly control"],a:1},
+  {s:"Objectives of Public Sector",q:"Which region is given as an example of a relatively backward region in India?",o:["Maharashtra","Gujarat","Odisha","Tamil Nadu"],a:2},
+  {s:"Objectives of Public Sector",q:"Public enterprises generate income for the government. This income is used for ________.",o:["Personal benefits of ministers","Development programmes of the nation","Foreign donations","Private sector subsidies"],a:1},
+  {s:"Objectives of Public Sector",q:"Self-reliance in capital goods and technical know-how is promoted by setting up ________ industries in public sector.",o:["Export-oriented","Import substituting","Consumer goods","Agricultural"],a:1},
+  {s:"Objectives of Public Sector",q:"People prefer employment in public enterprises because of ________.",o:["Higher salary only","Job security","Less work","No promotion"],a:1},
+  {s:"Objectives of Public Sector",q:"How many objectives of public enterprises are listed in the chapter?",o:["5","8","10","12"],a:2},
+  {s:"Objectives of Public Sector",q:"Which of the following is NOT an objective of public sector?",o:["Maximizing profit at any cost","Promoting economic equality","Checking monopoly evils","Increasing employment"],a:0},
+  {s:"Objectives of Public Sector",q:"Heavy and key industries need substantial capital which is ________ the capacity of private entrepreneurs.",o:["Within","Beyond","Equal to","Below"],a:1},
+  {s:"Objectives of Public Sector",q:"Which objective ensures that key industries are run by the government to avoid concentration of economic power?",o:["Welfare activities","Promote economic equality","Increase government income","Set up defence industries"],a:1},
+  {s:"Objectives of Public Sector",q:"Public sector enterprises help to promote self-reliance by reducing dependence on ________.",o:["Domestic production","Imports","Exports","Savings"],a:1},
+  {s:"Objectives of Public Sector",q:"Job security is more in which sector?",o:["Private sector","Public sector","Foreign sector","Informal sector"],a:1},
+  {s:"Objectives of Public Sector",q:"Which of the following is a welfare activity performed by public sector?",o:["Selling shares","Distributing food at subsidized rates (FCI)","Opening private schools","Importing luxury goods"],a:1},
+  {s:"Objectives of Public Sector",q:"Public sector promotes regional equality by setting up industries in ________.",o:["Only developed regions","Only urban areas","Industrially backward regions","Foreign countries"],a:2},
+  {s:"Objectives of Public Sector",q:"The income generated by public enterprises can be used for ________.",o:["Only paying salaries","Nation's development programmes","Private sector profits","Importing luxury items"],a:1},
+
+  // Section 3: Development (31–45)
+  {s:"Development of Public Sector",q:"Public enterprises were first developed according to which Industrial Policy?",o:["1948","1956","1977","1980"],a:0},
+  {s:"Development of Public Sector",q:"Which Industrial Policy further redefined the role of public enterprises? (Most comprehensive answer)",o:["1956 only","1977 only","1980 only","All of 1956, 1977, and 1980"],a:3},
+  {s:"Development of Public Sector",q:"Share of public enterprises in GDP in the year 2012-13 was ________ percent.",o:["15.5","18.2","20.4","25.6"],a:2},
+  {s:"Development of Public Sector",q:"In 2021-22, how many working public enterprises were there in India?",o:["150","200","248","300"],a:2},
+  {s:"Development of Public Sector",q:"The total capital investment of public enterprises in 2021-22 was nearly ________ crore.",o:["₹15,00,000","₹25,00,000","₹35,21,000","₹45,00,000"],a:2},
+  {s:"Development of Public Sector",q:"During the First Plan (1951-56), how many public enterprises were working?",o:["2","5","10","15"],a:1},
+  {s:"Development of Public Sector",q:"During the Eighth Plan (1992-97), the number of working public enterprises was ________.",o:["200","217","236","248"],a:2},
+  {s:"Development of Public Sector",q:"The total investment in public enterprises has ________ over the plans.",o:["Decreased","Remained constant","Increased","Become zero"],a:2},
+  {s:"Development of Public Sector",q:"The number of public enterprises was the highest during which plan?",o:["First Plan","Fifth Plan","Eighth Plan","Eleventh Plan"],a:3},
+  {s:"Development of Public Sector",q:"Industrial Policy of 1991 ________ the area of public enterprises.",o:["Expanded","Reduced","Doubled","Tripled"],a:1},
+  {s:"Development of Public Sector",q:"The progress of public enterprises is measured in terms of ________.",o:["Number of employees only","Number of working enterprises and total investment","Only profit","Only loss"],a:1},
+  {s:"Development of Public Sector",q:"In which year was the share of public sector in GDP 20.4 percent?",o:["2001-02","2005-06","2012-13","2020-21"],a:2},
+  {s:"Development of Public Sector",q:"The total investment in public enterprises has increased from First Plan to Eleventh Plan. This shows ________.",o:["Decline of public sector","Growth of public sector","No change","Privatization"],a:1},
+  {s:"Development of Public Sector",q:"Industrial Policy of 1980 ________ the role of public enterprises.",o:["Reduced","Eliminated","Further redefined","Ignored"],a:2},
+  {s:"Development of Public Sector",q:"Which Industrial Policy further redefined the role of public enterprises after 1956?",o:["1960","1968","1977","1985"],a:2},
+
+  // Section 4: Performance & Profitability (46–60)
+  {s:"Performance & Profitability",q:"Who evaluates the working of public enterprises every year?",o:["Ministry of Finance","Department of Public Enterprises","RBI","SEBI"],a:1},
+  {s:"Performance & Profitability",q:"In 2020-21, how many public enterprises were rated as 'Excellent'?",o:["14","22","27","40"],a:1},
+  {s:"Performance & Profitability",q:"In 2020-21, how many public enterprises were rated as 'Very Good'?",o:["14","22","27","40"],a:3},
+  {s:"Performance & Profitability",q:"In 2020-21, how many public enterprises were rated as 'Good'?",o:["14","22","27","40"],a:2},
+  {s:"Performance & Profitability",q:"In 2020-21, how many public enterprises were rated as 'Fair'?",o:["14","21","22","27"],a:1},
+  {s:"Performance & Profitability",q:"In 2020-21, how many public enterprises were rated as 'Poor'?",o:["40","27","22","14"],a:3},
+  {s:"Performance & Profitability",q:"Total public enterprises rated in 2020-21 were ________.",o:["100","124","150","200"],a:1},
+  {s:"Performance & Profitability",q:"Profitability is NOT the sole objective of public enterprises. This statement is ________.",o:["True","False","Partially true","Not mentioned"],a:0},
+  {s:"Performance & Profitability",q:"Which committee recommended the Memorandum of Understanding (MoU) system?",o:["Narasimham Committee","Arjunsen Gupta Committee","Kelkar Committee","Tendulkar Committee"],a:1},
+  {s:"Performance & Profitability",q:"MoU was introduced in the year ________.",o:["1980-81","1985-86","1987-88","1991-92"],a:2},
+  {s:"Performance & Profitability",q:"The main objective of MoU is to ________.",o:["Increase government control","Reduce government control and increase accountability","Close public enterprises","Reduce employees"],a:1},
+  {s:"Performance & Profitability",q:"Number of public enterprises signing MoUs increased from 4 in 1987-88 to ________ in 2020-21.",o:["100","107","124","150"],a:2},
+  {s:"Performance & Profitability",q:"In 2021-22, the number of MoUs signed decreased to ________.",o:["100","107","124","150"],a:1},
+  {s:"Performance & Profitability",q:"Which of the following is NOT a committee that inspects public enterprises?",o:["Public Accounts Committee","Estimates Committee","Parliamentary Committee of Public Undertakings","Foreign Investment Promotion Board"],a:3},
+  {s:"Performance & Profitability",q:"Bureau of Public Enterprises has been established for ________ inspection of public enterprises.",o:["Monthly","Quarterly","Annual","Weekly"],a:2},
+
+  // Section 5: Reforms (61–80)
+  {s:"Reforms in Public Sector",q:"According to reforms, the Board of Directors of public enterprises should include ________.",o:["Only politicians","Professionals, workers representatives, and financial experts","Only government officers","Only foreign experts"],a:1},
+  {s:"Reforms in Public Sector",q:"Politicians should be appointed as ________ in public enterprises, not as directors.",o:["Chairman","Honorary consultants","Managing directors","Auditors"],a:1},
+  {s:"Reforms in Public Sector",q:"Promotions in public enterprises should be determined by ________.",o:["Seniority only","Performance","Caste","Region"],a:1},
+  {s:"Reforms in Public Sector",q:"Corrupt personnel in public enterprises should be ________.",o:["Promoted","Punished","Given bonus","Transferred"],a:1},
+  {s:"Reforms in Public Sector",q:"Which committee recommended establishing Audit Boards under CAG?",o:["Administrative Reforms Committee","Planning Commission","Finance Commission","Law Commission"],a:0},
+  {s:"Reforms in Public Sector",q:"Full utilisation of productive capacity means new industries should be established only if at least ________ percent of existing capacity is used.",o:["50","65","75","85"],a:3},
+  {s:"Reforms in Public Sector",q:"The price policy of public enterprises should be based on ________.",o:["Government whims","Market forces","Politicians' wishes","Foreign pressure"],a:1},
+  {s:"Reforms in Public Sector",q:"To increase efficiency, public enterprises should have a proper ________ department.",o:["Entertainment","Research (R&D)","Publicity","Hospitality"],a:1},
+  {s:"Reforms in Public Sector",q:"Red tapism in decision making should be ________.",o:["Encouraged","Avoided","Rewarded","Ignored"],a:1},
+  {s:"Reforms in Public Sector",q:"How many Trade Unions should be there in an industry according to labour reforms?",o:["Multiple","Only one","At least five","None"],a:1},
+  {s:"Reforms in Public Sector",q:"Voluntary Retirement Scheme (VRS) was launched in which years?",o:["1975 and 1985","1988 and 2001","1991 and 2010","1995 and 2005"],a:1},
+  {s:"Reforms in Public Sector",q:"How many employees opted for VRS from central public sector enterprises from October 1988 to March 2019?",o:["1 lakh","3 lakh","5 lakh","6.28 lakh"],a:3},
+  {s:"Reforms in Public Sector",q:"BRPSE stands for ________.",o:["Board of Revenue for Public Sector Enterprises","Board for Reconstruction of Public Sector Enterprises","Bureau of Public Sector Enterprises","Banking Regulation for Public Sector Enterprises"],a:1},
+  {s:"Reforms in Public Sector",q:"Sick public sector enterprises that can be revived are referred to ________.",o:["RBI","SEBI","BRPSE","CAG"],a:2},
+  {s:"Reforms in Public Sector",q:"Growing extravagance in public enterprises should be ________.",o:["Encouraged","Checked","Ignored","Rewarded"],a:1},
+  {s:"Reforms in Public Sector",q:"Expenditure on foreign trips, entertainments, and meetings should be ________.",o:["Increased","Severely curtailed","Doubled","Made mandatory"],a:1},
+  {s:"Reforms in Public Sector",q:"The Department of Public Enterprises evaluates public enterprises ________.",o:["Once in 5 years","Every year","Once in 10 years","Never"],a:1},
+  {s:"Reforms in Public Sector",q:"In 2020-21, how many enterprises were rated 'Excellent' out of 124?",o:["14","22","27","40"],a:1},
+  {s:"Reforms in Public Sector",q:"In 2020-21, how many enterprises were rated 'Poor'?",o:["14","22","27","40"],a:0},
+  {s:"Reforms in Public Sector",q:"MoU system helps to give ________ to public enterprises in their working.",o:["More control","Freedom","Less responsibility","More corruption"],a:1},
+
+  // Section 6: New Industrial Policy 1991 (81–100)
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Under the Industrial Policy 1956, how many industries were reserved for public sector?",o:["10","15","17","20"],a:2},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Under the New Industrial Policy 1991, how many industries are reserved for public sector?",o:["17","10","5","2"],a:3},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Which two industries are still reserved for public sector after 1991 reforms?",o:["Steel and Coal","Railways and Atomic Energy","Defence and Telecom","Banking and Insurance"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"The other 15 industries reserved earlier have been ________ for private investment.",o:["Closed","Declared open","Nationalized","Ignored"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Even some key components of ________ infrastructure have been opened for private sector.",o:["Atomic energy","Railways","Defence","Space"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Disinvestment means ________.",o:["Government buying shares","Selling government shares to private sector","Closing public enterprises","Opening new public enterprises"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"By the end of March 2023, equity shares of ________ crore have been disinvested.",o:["₹1,00,000","₹2,50,000","₹5,64,363","₹10,00,000"],a:2},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Sick public sector enterprises will be subject to the same policy as ________ enterprises.",o:["Government","Private sector","Foreign","Cooperative"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Those sick units which cannot be revived will be ________.",o:["Given more funds","Closed down","Nationalized","Ignored"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Disinvestment leads to increase in ________.",o:["Government control","Investment, competition, and efficiency","Only losses","Only employment"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"The process of reducing government ownership in public enterprises is called ________.",o:["Nationalization","Disinvestment","Globalization","Liberalization"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Opening of 15 industries to private sector leads to possibility of increase in ________.",o:["Only investment","Investment, competition, and efficiency","Only monopoly","Only government control"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Under economic reforms, government has ________ the industries in a phased manner.",o:["Nationalized","Dereserved","Reserved more","Ignored"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Which of the following is NOT a reform under New Industrial Policy 1991 for public sector?",o:["Disinvestment","Dereservation of industries","Increasing reservations to 20 industries","Closing sick units"],a:2},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"The New Industrial Policy was introduced in which year?",o:["1985","1991","1995","2000"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"After 1991 reforms, public sector enterprises face ________ from private sector.",o:["No competition","Increased competition","Less competition","No change"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Disinvestment proceeds are used by the government for ________.",o:["Personal expenses","Development and social programmes","Importing luxury goods","Giving subsidies to private sector"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Which of the following is a real-life example of disinvestment?",o:["SAIL","Air India sold to Tata Group","Indian Railways","BARC"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"The main objective of 1991 public sector reforms is to ________.",o:["Increase government control","Improve efficiency and reduce government burden","Close all public enterprises","Nationalize private sector"],a:1},
+  {s:"New Industrial Policy 1991 & Economic Reforms",q:"Public sector reforms under New Industrial Policy 1991 are part of broader ________ reforms.",o:["Political","Economic","Social","Cultural"],a:1},
+];
+
+const letters = ['A','B','C','D'];
+const TOTAL = questions.length;
+let current=0, score=0, wrong=0, skipped=0, answers=[];
+let timerInterval=null, timeLeft=30, answered=false;
+
+const romanNums=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV','XXXV','XXXVI','XXXVII','XXXVIII','XXXIX','XL','XLI','XLII','XLIII','XLIV','XLV','XLVI','XLVII','XLVIII','XLIX','L','LI','LII','LIII','LIV','LV','LVI','LVII','LVIII','LIX','LX','LXI','LXII','LXIII','LXIV','LXV','LXVI','LXVII','LXVIII','LXIX','LXX','LXXI','LXXII','LXXIII','LXXIV','LXXV','LXXVI','LXXVII','LXXVIII','LXXIX','LXXX','LXXXI','LXXXII','LXXXIII','LXXXIV','LXXXV','LXXXVI','LXXXVII','LXXXVIII','LXXXIX','XC','XCI','XCII','XCIII','XCIV','XCV','XCVI','XCVII','XCVIII','XCIX','C'];
+
+function show(id){['landing','quiz','results','review'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+
+function startQuiz(){current=0;score=0;wrong=0;skipped=0;answers=[];show('quiz');renderQuestion();}
+
+function renderQuestion(){
+  if(current>=TOTAL){endQuiz();return;}
+  answered=false;
+  const q=questions[current];
+  document.getElementById('qCounter').textContent=`Question ${current+1} of ${TOTAL}`;
+  document.getElementById('sectionLabel').textContent=`Section — ${q.s}`;
+  document.getElementById('qNum').textContent=`Question ${romanNums[current]||current+1}`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qCard').dataset.q=`Q.${current+1}`;
+  document.getElementById('progressBar').style.width=`${(current/TOTAL)*100}%`;
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';
+  document.getElementById('nextBtn').classList.add('hidden');
+  const box=document.getElementById('optionsBox');box.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';
+    div.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    div.onclick=()=>selectAnswer(i);box.appendChild(div);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);timeLeft=30;updateTimerUI();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerUI();if(timeLeft<=0){clearInterval(timerInterval);if(!answered)timeUp();}},1000);
+}
+function updateTimerUI(){const b=document.getElementById('timerBadge');b.textContent=`⏳ ${timeLeft}s`;b.className='timer-badge'+(timeLeft<=8?' urgent':'');}
+
+function timeUp(){
+  if(answered)return;answered=true;skipped++;
+  answers.push({chosen:-1,correct:questions[current].a});
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[questions[current].a].classList.add('correct');
+  showFeedback(false,true);
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function selectAnswer(idx){
+  if(answered)return;answered=true;clearInterval(timerInterval);
+  const q=questions[current];
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(idx===q.a){score++;opts[idx].classList.add('correct','selected');answers.push({chosen:idx,correct:q.a});showFeedback(true,false);}
+  else{wrong++;opts[idx].classList.add('wrong','selected');opts[q.a].classList.add('correct');answers.push({chosen:idx,correct:q.a});showFeedback(false,false);}
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function showFeedback(correct,skp){
+  const fb=document.getElementById('feedback');
+  if(skp){
+    fb.className='feedback wrong-fb show';
+    fb.textContent="⏳ Time's up! The correct answer illuminates the cosmos, brave traveller.";
+  } else if(correct){
+    fb.className='feedback correct-fb show';
+    const m=['✨ Stellar! The galaxy sings thy name!','🚀 Outstanding! Thou hast charted the cosmos correctly!','🌌 Magnificent! A supernova of wisdom!','⭐ Her Majesty beams across the stars!','🪐 A perfect orbit of knowledge!'];
+    fb.textContent=m[Math.floor(Math.random()*m.length)];
+  } else {
+    fb.className='feedback wrong-fb show';
+    const m=['🌑 The dark side of the nebula misled thee.','🌠 A shooting star passed — the answer escapes thee.','🔭 Look deeper into the cosmic scrolls.','🪐 The orbit was wrong — study the stars again.','🌌 Alas, the constellation of knowledge eludes thee.'];
+    fb.textContent=m[Math.floor(Math.random()*m.length)];
+  }
+}
+
+function skipQuestion(){
+  if(answered)return;clearInterval(timerInterval);skipped++;
+  answers.push({chosen:-1,correct:questions[current].a});
+  answered=true;
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[questions[current].a].classList.add('correct');
+  showFeedback(false,true);
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function nextQuestion(){current++;renderQuestion();}
+
+function endQuiz(){
+  clearInterval(timerInterval);
+  const pct=Math.round((score/TOTAL)*100);
+  document.getElementById('progressBar').style.width='100%';
+  document.getElementById('scoreRing').style.setProperty('--pct',`${pct*3.6}deg`);
+  document.getElementById('scoreBig').textContent=`${score}/${TOTAL}`;
+  document.getElementById('rCorrect').textContent=score;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkipped').textContent=skipped;
+  document.getElementById('rPct').textContent=pct+'%';
+  let title,msg;
+  if(pct>=90){title='🌌 Grand Cosmic Empress of Knowledge';msg='Thou hast conquered the entire universe of Public Sector! Her Majesty Mehul rises from her celestial throne — the stars themselves bow before thy brilliance!';}
+  else if(pct>=75){title='🚀 Champion of the Stellar Realm';msg='A magnificent voyage through the cosmos! Her Majesty acknowledges thy great prowess. The stars align in thy favour — sharpen thy lance and the galaxy shall be thine!';}
+  else if(pct>=60){title='⭐ Apprentice Star-Navigator';msg='A worthy journey across the nebulae. Her Majesty sees great promise in thee. Return to the cosmic scrolls and thou shalt reach the stars.';}
+  else if(pct>=40){title='🌠 Cosmic Squire in Training';msg="The nebulae of knowledge are vast, young traveller. Her Majesty commands — revisit the scrolls of Public Sector. Do not lose courage!";}
+  else{title='🔭 The Empress\'s Summons';msg='Her Majesty Mehul has issued a royal cosmic decree — the chapter of Public Sector must be traversed once more before thy next celestial trial!';}
+  document.getElementById('verdictTitle').textContent=title;
+  document.getElementById('verdictMsg').textContent=msg;
+  show('results');
+}
+
+function showReview(){
+  const list=document.getElementById('reviewList');list.innerHTML='';
+  questions.forEach((q,i)=>{
+    const ans=answers[i];
+    if(!ans)return;
+    const isCorrect=ans.chosen===ans.correct;
+    const wasSkipped=ans.chosen===-1;
+    const card=document.createElement('div');
+    card.className=`review-card ${isCorrect?'r-correct':'r-wrong'}`;
+    const tag=isCorrect?'✓ Correct':(wasSkipped?'⏭ Skipped':'✗ Wrong');
+    const optsHtml=q.o.map((opt,oi)=>{
+      let cls='ans-normal';
+      if(oi===q.a)cls='ans-correct';
+      else if(ans&&oi===ans.chosen&&oi!==q.a)cls='ans-wrong';
+      return`<div class="rev-opt ${cls}">${letters[oi]}) ${opt}</div>`;
+    }).join('');
+    card.innerHTML=`<span class="review-tag">${tag}</span><div class="review-q">Q${i+1}. ${q.q}</div><div class="review-opts">${optsHtml}</div>`;
+    list.appendChild(card);
+  });
+  show('review');
+}
+function showResults(){show('results');}
+function restartQuiz(){startQuiz();}
+
+// ── GALAXY GENERATION ──
+(function(){
+  const layer = document.getElementById('starsLayer');
+  const colors = ['','','','','blue','blue','gold','red'];
+  for(let i=0;i<220;i++){
+    const s=document.createElement('div');s.className='star';
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    if(c)s.classList.add(c);
+    const size=Math.random()*2.8+0.4;
+    const dur=1.5+Math.random()*6;
+    const delay=Math.random()*8;
+    s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;`;
+    layer.appendChild(s);
+  }
+
+  // Shooting stars
+  const ss=document.getElementById('shootingStars');
+  for(let i=0;i<5;i++){
+    const star=document.createElement('div');star.className='shooting-star';
+    star.style.cssText=`
+      left:${20+Math.random()*60}vw;
+      top:${5+Math.random()*30}vh;
+      animation-duration:${4+Math.random()*8}s;
+      animation-delay:${Math.random()*15}s;
+    `;
+    ss.appendChild(star);
+  }
+})();
+</script>
+</body>
+</html>
